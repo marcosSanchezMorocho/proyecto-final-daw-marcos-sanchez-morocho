@@ -8,18 +8,18 @@
 
 | Tema | Qué he averiguado | Enlace | Fecha de acceso | Estado (`leído` / `sin leer`) |
 |---|---|---|---|---|
-| Tiempo real | WebSocket es una API del navegador para comunicación bidireccional entre cliente y servidor, sin sondeo | https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API | 2026-12-03 | `sin leer` |
-| Tiempo real | Socket.IO es una librería de comunicación bidireccional por eventos; usa WebSocket si puede y añade reconexión, buffering y broadcasting | https://socket.io/docs/v4/ | 2026-12-03 | `sin leer` |
-| Base de datos vectorial | Chroma es infraestructura de datos para IA de código abierto (Apache 2.0): guarda embeddings con metadatos y permite búsqueda densa, dispersa e híbrida | https://docs.trychroma.com/ | 2026-12-03 | `sin leer` |
-| Base de datos vectorial | Una BD vectorial almacena e indexa vectores de alta dimensión y busca por similitud con baja latencia; se usa en RAG | https://www.ibm.com/think/topics/vector-database | 2026-12-03 | `sin leer` |
-| API del LLM | La Gemini API tiene un nivel gratuito con límites y modelos concretos; el nivel de pago añade más modelos y límites | https://ai.google.dev/gemini-api/docs/pricing | 2026-12-03 | `sin leer` |
-| API del LLM | La API de OpenAI se cobra por tokens; recibe prompts y devuelve texto, y el límite de contexto acota prompt + respuesta | https://platform.openai.com/docs/introduction | 2026-12-03 | `sin leer` |
-| API del LLM | La API de Claude se cobra por uso; es REST, con autenticación por cabeceras, SDKs oficiales y una Messages API para conversaciones | https://platform.claude.com/docs/en/api/overview | 2026-12-03 | `sin leer` |
-| API del LLM | Ollama ejecuta modelos abiertos en local sin coste por uso en tu hardware y expone una API compatible con OpenAI y Anthropic; también ofrece modelos en la nube de pago | https://docs.ollama.com/ | 2026-12-03 | `sin leer` |
-| Frontend | React es una librería para construir interfaces con componentes, JSX, estado y props | https://react.dev/learn | 2026-12-03 | `sin leer` |
-| Frontend | MDN explica que React no es un framework, que se integra con ReactDOM y que se suele montar con Vite | https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Frameworks_libraries/React_getting_started | 2026-12-03 | `sin leer` |
-| Despliegue | Docker empaqueta una aplicación con sus dependencias en una imagen y la ejecuta en contenedores | https://docs.docker.com/get-started/ | 2026-12-03 | `sin leer` |
-| Despliegue | Docker usa el kernel de Linux para aislar procesos; aporta modularidad, capas, rollback y despliegue rápido | https://www.redhat.com/en/topics/containers/what-is-docker | 2026-12-03 | `sin leer` |
+| Tiempo real | WebSocket es una API del navegador para comunicación bidireccional entre cliente y servidor, sin sondeo | https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API | 2026-12-03 | `leído` |
+| Tiempo real | Socket.IO es una librería de comunicación bidireccional por eventos; usa WebSocket si puede y añade reconexión, buffering y broadcasting | https://socket.io/docs/v4/ | 2026-12-03 | `leído` |
+| Base de datos vectorial | Chroma es infraestructura de datos para IA de código abierto (Apache 2.0): guarda embeddings con metadatos y permite búsqueda densa, dispersa e híbrida | https://docs.trychroma.com/ | 2026-12-03 | `leído` |
+| Base de datos vectorial | Una BD vectorial almacena e indexa vectores de alta dimensión y busca por similitud con baja latencia; se usa en RAG | https://www.ibm.com/think/topics/vector-database | 2026-12-03 | `leído` |
+| API del LLM | La Gemini API tiene un nivel gratuito con límites y modelos concretos; el nivel de pago añade más modelos y límites | https://ai.google.dev/gemini-api/docs/pricing | 2026-12-03 | `leído` |
+| API del LLM | La API de OpenAI se cobra por tokens; recibe prompts y devuelve texto, y el límite de contexto acota prompt + respuesta | https://platform.openai.com/docs/introduction | 2026-12-03 | `leído` |
+| API del LLM | La API de Claude se cobra por uso; es REST, con autenticación por cabeceras, SDKs oficiales y una Messages API para conversaciones | https://platform.claude.com/docs/en/api/overview | 2026-12-03 | `leído` |
+| API del LLM | Ollama ejecuta modelos abiertos en local sin coste por uso en tu hardware y expone una API compatible con OpenAI y Anthropic; también ofrece modelos en la nube de pago | https://docs.ollama.com/ | 2026-12-03 | `leído` |
+| Frontend | React es una librería para construir interfaces con componentes, JSX, estado y props | https://react.dev/learn | 2026-12-03 | `leído` |
+| Frontend | MDN explica que React no es un framework, que se integra con ReactDOM y que se suele montar con Vite | https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Frameworks_libraries/React_getting_started | 2026-12-03 | `leído` |
+| Despliegue | Docker empaqueta una aplicación con sus dependencias en una imagen y la ejecuta en contenedores | https://docs.docker.com/get-started/ | 2026-12-03 | `leído` |
+| Despliegue | Docker usa el kernel de Linux para aislar procesos; aporta modularidad, capas, rollback y despliegue rápido | https://www.redhat.com/en/topics/containers/what-is-docker | 2026-12-03 | `leído` |
 
 ## 2. Viabilidad técnica (CE 2b)
 
