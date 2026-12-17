@@ -62,15 +62,34 @@
 
 ## 5. Recursos (CE 2e)
 
-*Semana del 3-dic. Recursos materiales y personales, con cantidades.*
+| Tipo | Recurso | Cantidad | Uso |
+|---|---|---|---|
+| Personal | Desarrollador (alumno) | 1 | Diseño, desarrollo, pruebas y documentación |
+| Material | PC con GPU dedicada | 1 | Desarrollo y ejecución local de Ollama |
+| Material | Conexión a internet | 1 | Documentación, repositorio y uso de Gemini API |
+| Software | Node.js + npm | 1 instalación | Backend y herramientas del proyecto |
+| Software | Docker | 1 instalación | Despliegue y entorno local |
+| Software | Navegador web | 2 (para probar tiempo real) | Pruebas de interfaz y sincronización |
+| Software | Git | 1 instalación | Control de versiones |
+| Servicio | Gemini API (nivel gratuito) | 1 cuenta/proyecto | Narración del máster IA |
+| Servicio | Ollama + modelo local | 1 instalación | Alternativa local al LLM |
 
 ## 6. Presupuesto (CE 2f)
 
-*Semana del 3-dic. Presupuesto desglosado y coherente con los recursos.*
+| Concepto | Cantidad | Precio unitario | Total | Nota |
+|---|---:|---:|---:|---|
+| PC con GPU dedicada (ya disponible) | 1 | 0 € | 0 € | Recurso propio |
+| Conexión a internet (ya disponible) | 1 | 0 € | 0 € | Recurso propio |
+| Node.js, Docker, Git y navegador | - | 0 € | 0 € | Software gratuito |
+| Gemini API (nivel gratuito) | 1 cuenta | 0 € | 0 € | Límite gratuito; si se supera, coste por token según precios de Google (no estimado) |
+| Ollama + modelo local | 1 instalación | 0 € | 0 € | Software gratuito; usa hardware propio |
+| **Total inicial** |  |  | **0 €** | Coste directo inicial |
 
 ## 7. Financiación (CE 2g)
 
-*Semana del 3-dic. Cuánto dinero hace falta para empezar y de dónde sale.*
+- **Cuánto hace falta para empezar:** 0 € de coste directo inicial.
+- **De dónde sale:** recursos propios (PC, internet) y software/servicios con plan gratuito.
+- **Si el proyecto creciera:** el coste dependería del uso de la Gemini API (pago por token) o de un hosting; se cubriría con recursos propios o buscando una ayuda, como la de `docs/01-analisis.md` (BDNS 894735), si encaja.
 
 ## 8. Documentación de diseño (CE 2h)
 
@@ -92,8 +111,48 @@ flowchart LR
 
 ### 8.2 Partes de la aplicación, datos e interfaz
 
-*Semana del 3-dic.*
+```mermaid
+flowchart TB
+    subgraph Cliente["Frontend (React)"]
+      UI["Pantallas: sala, partida, ficha"]
+    end
+    subgraph Servidor["Backend (Node.js + Express)"]
+      API["API REST"]
+      WS["Socket.IO"]
+      IA["Módulo máster IA"]
+    end
+    CH["Chroma: memoria y eventos"]
+    GEM["Gemini API"]
+    OLL["Ollama (alternativa)"]
+
+    UI <-->|HTTP| API
+    UI <-->|tiempo real| WS
+    API <--> CH
+    WS <--> CH
+    IA <--> CH
+    IA --> GEM
+    IA -.-> OLL
+```
+
+| Dato | Campos principales (borrador) | Dónde se guarda |
+|---|---|---|
+| Usuario | id, nombre, rol (jugador/máster) | Backend (por definir) |
+| Campaña | id, nombre, estado | Chroma / backend |
+| Personaje | id, campaña_id, nombre, atributos, notas | Chroma / backend |
+| Evento | id, campaña_id, tipo, contenido, fecha | Chroma |
+| Tirada/Mensaje | id, campaña_id, autor, tipo, valor, fecha | Registro en Chroma; envío por Socket.IO |
+
+**Interfaz mínima:**
+- Inicio/sala: crear o entrar en una campaña.
+- Partida: tablero compartido, chat, tiradas y estado.
+- Ficha: ver y editar el personaje.
 
 ## 9. Calidad a controlar (CE 2i)
 
-*Semana del 3-dic. Aspectos de calidad (accesibilidad, rendimiento, seguridad...) con su umbral.*
+| Aspecto | Qué se controla | Umbral / criterio |
+|---|---|---|
+| Rendimiento (tiempo real) | Tiempo entre una acción y su vista en otro cliente | < 1 s con 3 clientes (RNF-01 / OBJ-02) |
+| Seguridad (secretos) | Claves de API en el repositorio o en el código | 0 claves en git; solo variables de entorno (REST-01) |
+| Privacidad | Datos personales reales en pruebas o demos | 0 datos reales; solo datos de ejemplo (REST-03) |
+| Usabilidad | Uso de la interfaz en escritorio | Las 3 pantallas principales (sala, partida, ficha) se pueden usar en navegador de escritorio (RNF-02) |
+| Fiabilidad de memoria | Recuperación de la campaña al reabrir | La partida reabierta conserva los eventos registrados (OBJ-03) |

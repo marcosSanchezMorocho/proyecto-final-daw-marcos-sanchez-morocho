@@ -10,3 +10,4 @@ Una entrada **cada semana**. El tutor puede comentar aspectos técnicos en el Pu
 |---|---|---|---|---|---|---|
 | 2026-11-24 | 4 | 0 | Stack previsto en la documentación (React, WebSockets, Chroma, API de LLM), pendiente de validar al implementar | Pasos 5 a 8 de H1 completados (obligaciones, ayudas, guion y hueco del SOTA) | He creado un comando para OpenCode que hace git add y commit con mensajes autogenerados; está en .gitignore y no sé si debe estar ignorado | Hacer el paso 9 |
 | 2026-12-03 | 2 | 0 | Gemini API como opción principal del máster IA y Ollama como alternativa local; reparto del proyecto en 6 partes | Apartados 1–4 y contexto 8.1 de `docs/02-diseno.md` | Ninguno | Apartados 5–7, 8.2 y 9 del diseño |
+| 2026-12-17 | 3 | 0 | Presupuesto inicial 0 € con recursos propios y servicios gratuitos; Gemini principal y Ollama alternativa | Apartados 5–7, 8.2 y 9 de `docs/02-diseno.md` completados | Ninguno | Revisar la documentación y preparar el desarrollo |
