@@ -62,34 +62,41 @@
 
 ## 5. Recursos (CE 2e)
 
-| Tipo | Recurso | Cantidad | Uso |
+| Recurso | Tipo (personal / material) | Cantidad | Para qué parte |
 |---|---|---|---|
-| Personal | Desarrollador (alumno) | 1 | Diseño, desarrollo, pruebas y documentación |
-| Material | PC con GPU dedicada | 1 | Desarrollo y ejecución local de Ollama |
-| Material | Conexión a internet | 1 | Documentación, repositorio y uso de Gemini API |
-| Software | Node.js + npm | 1 instalación | Backend y herramientas del proyecto |
-| Software | Docker | 1 instalación | Despliegue y entorno local |
-| Software | Navegador web | 2 (para probar tiempo real) | Pruebas de interfaz y sincronización |
-| Software | Git | 1 instalación | Control de versiones |
-| Servicio | Gemini API (nivel gratuito) | 1 cuenta/proyecto | Narración del máster IA |
-| Servicio | Ollama + modelo local | 1 instalación | Alternativa local al LLM |
+| Desarrollador (alumno) | Personal | 1 | Todas las partes |
+| PC con GPU dedicada | Material | 1 | Máster IA (Ollama) y desarrollo general |
+| Conexión a internet | Material | 1 | Documentación, repositorio y Máster IA (Gemini) |
+| Node.js + npm | Material | 1 instalación | Backend y API / Tiempo real |
+| Docker | Material | 1 instalación | Despliegue |
+| Navegador web | Material | 2 | Frontend web y Tiempo real (pruebas) |
+| Git | Material | 1 instalación | Todas las partes (control de versiones) |
+| Gemini API (nivel gratuito) | Material | 1 cuenta/proyecto | Máster IA |
+| Ollama + modelo local | Material | 1 instalación | Máster IA (alternativa local) |
 
 ## 6. Presupuesto (CE 2f)
 
-| Concepto | Cantidad | Precio unitario | Total | Nota |
+| Concepto | Cantidad | Precio por unidad | Total | Enlace del precio, fecha y estado (`leído` / `sin leer`) |
 |---|---:|---:|---:|---|
-| PC con GPU dedicada (ya disponible) | 1 | 0 € | 0 € | Recurso propio |
-| Conexión a internet (ya disponible) | 1 | 0 € | 0 € | Recurso propio |
-| Node.js, Docker, Git y navegador | - | 0 € | 0 € | Software gratuito |
-| Gemini API (nivel gratuito) | 1 cuenta | 0 € | 0 € | Límite gratuito; si se supera, coste por token según precios de Google (no estimado) |
-| Ollama + modelo local | 1 instalación | 0 € | 0 € | Software gratuito; usa hardware propio |
-| **Total inicial** |  |  | **0 €** | Coste directo inicial |
+| Desarrollador (alumno) | 1 | 0 € | 0 € | No aplica (trabajo propio) |
+| PC con GPU dedicada (ya disponible) | 1 | 0 € | 0 € | No aplica (recurso propio) |
+| Conexión a internet (ya disponible) | 1 | 0 € | 0 € | No aplica (recurso propio) |
+| Node.js + npm | 1 instalación | 0 € | 0 € | https://nodejs.org/en/download (2026-12-17, `leído`) |
+| Docker | 1 instalación | 0 € | 0 € | https://www.docker.com/pricing/ (2026-12-17, `leído`) |
+| Navegador web | 2 | 0 € | 0 € | https://www.mozilla.org/es-ES/firefox/new/ (2026-12-17, `leído`) |
+| Git | 1 instalación | 0 € | 0 € | https://git-scm.com/downloads (2026-12-17, `leído`) |
+| Gemini API (nivel gratuito) | 1 cuenta | 0 € | 0 € | https://ai.google.dev/gemini-api/docs/pricing (2026-12-03, `leído`) |
+| Ollama + modelo local | 1 instalación | 0 € | 0 € | https://ollama.com/ (2026-12-03, `leído`) |
+| **Total** |  |  | **0 €** |  |
 
 ## 7. Financiación (CE 2g)
 
-- **Cuánto hace falta para empezar:** 0 € de coste directo inicial.
-- **De dónde sale:** recursos propios (PC, internet) y software/servicios con plan gratuito.
-- **Si el proyecto creciera:** el coste dependería del uso de la Gemini API (pago por token) o de un hosting; se cubriría con recursos propios o buscando una ayuda, como la de `docs/01-analisis.md` (BDNS 894735), si encaja.
+**Dinero necesario para empezar:** 0 €
+
+| Origen del dinero | Cantidad | Condiciones |
+|---|---:|---|
+| Recursos propios (PC e internet) | 0 € | Ya disponibles |
+| Software y servicios gratuitos (Node.js, Docker, Git, navegador, Gemini nivel gratuito, Ollama) | 0 € | Uso según términos y licencias de cada servicio |
 
 ## 8. Documentación de diseño (CE 2h)
 
@@ -111,48 +118,77 @@ flowchart LR
 
 ### 8.2 Partes de la aplicación, datos e interfaz
 
-```mermaid
-flowchart TB
-    subgraph Cliente["Frontend (React)"]
-      UI["Pantallas: sala, partida, ficha"]
-    end
-    subgraph Servidor["Backend (Node.js + Express)"]
-      API["API REST"]
-      WS["Socket.IO"]
-      IA["Módulo máster IA"]
-    end
-    CH["Chroma: memoria y eventos"]
-    GEM["Gemini API"]
-    OLL["Ollama (alternativa)"]
+#### 8.2.1 Partes de la aplicación
 
-    UI <-->|HTTP| API
-    UI <-->|tiempo real| WS
-    API <--> CH
-    WS <--> CH
-    IA <--> CH
-    IA --> GEM
-    IA -.-> OLL
+```mermaid
+flowchart LR
+    U["Jugador / Máster"] --> W["Frontend web: React"]
+    W --> S["Backend: Node.js + Express + Socket.IO"]
+    S --> B[("Chroma: memoria de campaña")]
+    S --> IA["Máster IA: Gemini API (Ollama alternativa)"]
 ```
 
-| Dato | Campos principales (borrador) | Dónde se guarda |
-|---|---|---|
-| Usuario | id, nombre, rol (jugador/máster) | Backend (por definir) |
-| Campaña | id, nombre, estado | Chroma / backend |
-| Personaje | id, campaña_id, nombre, atributos, notas | Chroma / backend |
-| Evento | id, campaña_id, tipo, contenido, fecha | Chroma |
-| Tirada/Mensaje | id, campaña_id, autor, tipo, valor, fecha | Registro en Chroma; envío por Socket.IO |
+**Cómo leerlo:** El jugador o el máster usa el frontend React. El backend gestiona la API y el tiempo real, guarda la memoria en Chroma y consulta al máster IA (Gemini como principal y Ollama como alternativa).
 
-**Interfaz mínima:**
-- Inicio/sala: crear o entrar en una campaña.
-- Partida: tablero compartido, chat, tiradas y estado.
-- Ficha: ver y editar el personaje.
+#### 8.2.2 Datos
+
+```mermaid
+erDiagram
+    USUARIO ||--o{ CAMPANA : "participa"
+    CAMPANA ||--o{ PERSONAJE : "tiene"
+    CAMPANA ||--o{ EVENTO : "registra"
+    PERSONAJE ||--o{ EVENTO : "genera"
+    USUARIO {
+        int id
+        string nombre
+        string rol
+    }
+    CAMPANA {
+        int id
+        string nombre
+        string estado
+    }
+    PERSONAJE {
+        int id
+        int campana_id
+        string nombre
+        string atributos
+        string notas
+    }
+    EVENTO {
+        int id
+        int campana_id
+        string tipo
+        string contenido
+        date fecha
+    }
+```
+
+**Cómo leerlo:** Un usuario participa en campañas. Cada campaña tiene personajes y registra eventos (tiradas, mensajes o acciones); un personaje también puede generar eventos.
+
+#### 8.2.3 Interfaz
+
+| Pantalla | Quién la usa | Qué se ve y qué se puede hacer | Requisitos |
+|---|---|---|---|
+| Inicio/Sala | Jugador / Máster | Lista o crea campañas y entra en una sala | RF-04, RF-05 |
+| Partida | Jugador / Máster | Tablero compartido, chat, tiradas y estado de la partida en tiempo real | RF-02, RF-03, RF-05, RF-06 |
+| Ficha | Jugador | Ver y editar los datos del personaje | RF-01 |
+
+```mermaid
+flowchart LR
+    P1["Inicio/Sala"] -->|"entrar o crear campaña"| P2["Partida"]
+    P2 -->|"abrir ficha"| P3["Ficha"]
+    P3 -->|"guardar y volver"| P2
+```
+
+**Cómo leerlo:** Se entra por Inicio/Sala, desde ahí se pasa a la Partida y, cuando hace falta, se abre la Ficha y se vuelve a la Partida.
 
 ## 9. Calidad a controlar (CE 2i)
 
-| Aspecto | Qué se controla | Umbral / criterio |
+| Aspecto | Umbral | Cómo lo voy a medir |
 |---|---|---|
-| Rendimiento (tiempo real) | Tiempo entre una acción y su vista en otro cliente | < 1 s con 3 clientes (RNF-01 / OBJ-02) |
-| Seguridad (secretos) | Claves de API en el repositorio o en el código | 0 claves en git; solo variables de entorno (REST-01) |
-| Privacidad | Datos personales reales en pruebas o demos | 0 datos reales; solo datos de ejemplo (REST-03) |
-| Usabilidad | Uso de la interfaz en escritorio | Las 3 pantallas principales (sala, partida, ficha) se pueden usar en navegador de escritorio (RNF-02) |
-| Fiabilidad de memoria | Recuperación de la campaña al reabrir | La partida reabierta conserva los eventos registrados (OBJ-03) |
+| Accesibilidad / usabilidad | Las 3 pantallas principales se pueden usar en navegador de escritorio | Prueba manual en Inicio/Sala, Partida y Ficha (RNF-02) |
+| Rendimiento | < 1 s entre una acción y su vista en otro cliente, con 3 clientes | Prueba con 3 clientes y timestamps en cliente (RNF-01 / OBJ-02) |
+| Seguridad | 0 claves en git | Revisión del repositorio y de la configuración; solo variables de entorno (REST-01) |
+| Privacidad | 0 datos personales reales en pruebas o demos | Revisión de los datos usados; solo datos de ejemplo (REST-03) |
+| Fiabilidad de memoria | La partida reabierta conserva los eventos registrados | Prueba sí/no: cerrar y reabrir una partida y comprobar los eventos (OBJ-03) |
